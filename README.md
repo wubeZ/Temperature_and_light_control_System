@@ -1,4 +1,4 @@
-# Temperatre_and_light_control_System
+# Temperature and light control system
 ## Temperature and Light Control System using Embedded C language and PIC18f43k22 microcontroller
 
 ## Abstract
@@ -8,5 +8,5 @@ The software used are MPLAB and Proteus for Simulaton.
 
 
 ## Authors
-* Wubshet Zeleke [Github](https://github.com/wubeZ) || [LinkedIn](https://www.linkedin.com/in/wubshet-zeleke-1a6aa71a8)
+* Wubshet Zeleke [Github](https://github.com/wubeZ) || [LinkedIn](https://www.linkedin.com/in/wubshet-zeleke)
 * Tesfamichael Asfaw [Github](https://github.com/tesfaymebre) || [LinkedIn](https://www.linkedin.com/in/tesfamichael-asfaw)
