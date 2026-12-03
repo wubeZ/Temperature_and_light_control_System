@@ -1,12 +1,38 @@
 # Temperature and light control system
-## Temperature and Light Control System using Embedded C language and PIC18f43k22 microcontroller
 
-## Abstract
-The Temperature and light control system (TLCS) is a locally designed microcontroller-borne electronic circuit system capable of monitoring and controlling the temperature of a thermally isolated enclosure or chamber provided the heating or cooling source which is electrically powered. This system also monitors the house porch light system based on the light intensity of the surroundings and controls the lamp to be switched on and off.Monitoring and automation are achieved with the aid of a Temperature sensor, LDR sensor, Microcontroller IC, Analogue-to-Digital Converter (ADC), Liquid Crystal Display (LCD) unit, a Switching circuit, and other essential components. The Microcontroller has been programmed to monitor and control instantaneous temperature values received from a temperature sensor to control the heating and cooling system and from the instantaneous light, values received from an LDR sensor control the house porch lamp.
+A temperature and porch-light controller on a PIC18F43K22 microcontroller, written in Embedded C and simulated in Proteus.
 
-The software used are MPLAB and Proteus for Simulaton.
+## How it works
 
+- **Temperature.** An LM35 sensor on `AN0` gives the room temperature (10 mV per °C). You set a target on a keypad, 25 °C by default. If the temperature drops more than 1 °C below the target, the controller switches on the heater (`RA1`). If it rises more than 1 °C above, it switches on the fan (`RA2`).
+- **Porch light.** A light-dependent resistor (LDR) on `AN3` measures the surrounding light. When it gets dark, the controller switches on the porch lamp (`RD7`), and switches it off again in daylight.
+- **Display and keypad.** A 16x2 LCD shows the target and the current temperature. Keypad presses arrive through external interrupts. `#` confirms a new target and `*` clears the input.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `main.c` | Control loop: temperature and light checks, keypad handling and display |
+| `adc.c`, `adc.h` | Analog-to-digital converter setup and reading |
+| `lcd.c`, `lcd.h` | LCD driver |
+| `keypad.c`, `kpd.h` | Keypad scanning |
+| `config.h` | Microcontroller configuration bits |
+| `Temp & light control system.hex` | Compiled firmware |
+| `TLCS Proteus Simulation.pdsprj` | Proteus simulation of the circuit |
+
+## Running the simulation
+
+1. Open `TLCS Proteus Simulation.pdsprj` in Proteus.
+2. Point the PIC18F43K22 to `Temp & light control system.hex` if Proteus asks.
+3. Start the simulation. Change the LM35 temperature and the LDR light level to watch the heater, fan and lamp switch, and type a new target on the keypad.
+
+To rebuild the firmware, open the sources in MPLAB X with the XC8 compiler.
 
 ## Authors
-* Wubshet Zeleke [Github](https://github.com/wubeZ) || [LinkedIn](https://www.linkedin.com/in/wubshet-zeleke)
-* Tesfamichael Asfaw [Github](https://github.com/tesfaymebre) || [LinkedIn](https://www.linkedin.com/in/tesfamichael-asfaw)
+
+- Wubshet Zeleke ([GitHub](https://github.com/wubeZ), [LinkedIn](https://www.linkedin.com/in/wubshet-zeleke))
+- Tesfamichael Asfaw ([GitHub](https://github.com/tesfaymebre), [LinkedIn](https://www.linkedin.com/in/tesfamichael-asfaw))
+
+## License
+
+[MIT](LICENSE)
